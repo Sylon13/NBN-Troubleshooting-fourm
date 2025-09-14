@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NBN Internet Dropout Troubleshooting Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .form-container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #34495e;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            padding: 10px;
+            background-color: #ecf0f1;
+            border-left: 4px solid #3498db;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        input[type="text"], input[type="email"], textarea, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #bdc3c7;
+            border-radius: 5px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+        textarea {
+            height: 100px;
+            resize: vertical;
+        }
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 5px;
+        }
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        input[type="checkbox"] {
+            width: auto;
+        }
+        .button-group {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #ecf0f1;
+        }
+        button {
+            background-color: #3498db;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 5px 10px;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        .print-button {
+            background-color: #27ae60;
+        }
+        .print-button:hover {
+            background-color: #229954;
+        }
+        .save-button {
+            background-color: #e67e22;
+        }
+        .save-button:hover {
+            background-color: #d35400;
+        }
+        .load-button {
+            background-color: #9b59b6;
+        }
+        .load-button:hover {
+            background-color: #8e44ad;
+        }
+        .status-message {
+            text-align: center;
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 5px;
+            display: none;
+        }
+        .status-success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .status-info {
+            background-color: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+        .status-error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .auto-save-indicator {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: #28a745;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            display: none;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        @media print {
+            body { background-color: white; }
+            .form-container { box-shadow: none; }
+            .button-group { display: none; }
+            .auto-save-indicator { display: none; }
+            .status-message { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h1>NBN Internet Dropout Troubleshooting Form</h1>
+        
+        <div class="auto-save-indicator" id="autoSaveIndicator">✓ Auto-saved</div>
+        <div class="status-message" id="statusMessage"></div>
+        
+        <form id="troubleshootingForm">
+            <h2>Contact Information</h2>
+            <div class="form-group">
+                <label for="name">Name:</label>
+                <input type="text" id="name" name="name">
+            </div>
+            <div class="form-group">
+                <label for="discord">Discord Username:</label>
+                <input type="text" id="discord" name="discord" placeholder="e.g., username#1234 or @username">
+            </div>
+
+            <h2>Equipment Details</h2>
+            <div class="form-group">
+                <label for="rsp">NBN Retail Service Provider (RSP):</label>
+                <input type="text" id="rsp" name="rsp" placeholder="e.g., Telstra, Optus, TPG">
+            </div>
+            <div class="form-group">
+                <label for="plan">NBN Plan Speed/Tier:</label>
+                <input type="text" id="plan" name="plan" placeholder="e.g., NBN 50, NBN 100">
+            </div>
+            <div class="form-group">
+                <label for="nbn-modem">NBN Connection Box/Modem Make and Model:</label>
+                <input type="text" id="nbn-modem" name="nbn-modem" placeholder="e.g., NetComm NF18ACV">
+            </div>
+            <div class="form-group">
+                <label for="router">Router Make and Model:</label>
+                <input type="text" id="router" name="router" placeholder="e.g., ASUS AX6000, TP-Link Archer">
+            </div>
+            <div class="form-group">
+                <label for="devices-affected">Device Types Affected:</label>
+                <textarea id="devices-affected" name="devices-affected" placeholder="List all affected devices (computers, phones, tablets, smart TVs, etc.)"></textarea>
+            </div>
+
+            <h2>NBN Connection Specifics</h2>
+            <div class="form-group">
+                <label for="nbn-tech">NBN Technology Type:</label>
+                <select id="nbn-tech" name="nbn-tech">
+                    <option value="">Please select...</option>
+                    <option value="FTTP">FTTP (Fibre to the Premises)</option>
+                    <option value="FTTC">FTTC (Fibre to the Curb)</option>
+                    <option value="FTTN">FTTN (Fibre to the Node)</option>
+                    <option value="HFC">HFC (Hybrid Fibre Coaxial)</option>
+                    <option value="Fixed Wireless">Fixed Wireless</option>
+                    <option value="Satellite">Satellite</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="connection-type">Connection Type Between Devices and Router:</label>
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="wifi-24" name="connection-type" value="WiFi 2.4GHz">
+                        <label for="wifi-24">WiFi 2.4GHz</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="wifi-5" name="connection-type" value="WiFi 5GHz">
+                        <label for="wifi-5">WiFi 5GHz</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="ethernet" name="connection-type" value="Ethernet Cable">
+                        <label for="ethernet">Ethernet Cable</label>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="cable-types">Physical Cable Types Used:</label>
+                <input type="text" id="cable-types" name="cable-types" placeholder="e.g., Cat5e, Cat6, Coaxial">
+            </div>
+
+            <h2>Range Extender/Mesh Information</h2>
+            <div class="form-group">
+                <label for="extenders">Range Extenders/Mesh Nodes (Make, Model, Quantity):</label>
+                <input type="text" id="extenders" name="extenders" placeholder="e.g., TP-Link RE650 x2, or 'None'">
+            </div>
+            <div class="form-group">
+                <label for="extender-placement">Extender Placement/Locations:</label>
+                <textarea id="extender-placement" name="extender-placement" placeholder="Describe where extenders are located throughout home/office"></textarea>
+            </div>
+            <div class="form-group">
+                <label for="extender-connection">Extender Connection Method:</label>
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="wifi-repeat" name="extender-connection" value="WiFi Repeating">
+                        <label for="wifi-repeat">WiFi Repeating</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="powerline" name="extender-connection" value="Powerline">
+                        <label for="powerline">Powerline</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="ethernet-backhaul" name="extender-connection" value="Ethernet Backhaul">
+                        <label for="ethernet-backhaul">Ethernet Backhaul</label>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="device-connections">Which Devices Connect to Extenders vs Main Router:</label>
+                <textarea id="device-connections" name="device-connections" placeholder="Specify which devices connect to which network points"></textarea>
+            </div>
+
+            <h2>PC Information</h2>
+            <div class="form-group">
+                <label for="operating-system">Operating System:</label>
+                <input type="text" id="operating-system" name="operating-system" placeholder="e.g., Windows 11, macOS Sonoma, Ubuntu 22.04">
+            </div>
+            <div class="form-group">
+                <label for="network-adapter">Network Adapter Make and Model:</label>
+                <input type="text" id="network-adapter" name="network-adapter" placeholder="e.g., Intel Wi-Fi 6 AX201, Realtek PCIe GbE">
+            </div>
+            <div class="form-group">
+                <label for="driver-version">Network Driver Version and Last Update:</label>
+                <input type="text" id="driver-version" name="driver-version" placeholder="Include version number and update date">
+            </div>
+            <div class="form-group">
+                <label for="security-software">Antivirus/Firewall Software:</label>
+                <input type="text" id="security-software" name="security-software" placeholder="e.g., Windows Defender, Norton, McAfee">
+            </div>
+            <div class="form-group">
+                <label for="vpn-software">VPN or Network Management Software:</label>
+                <input type="text" id="vpn-software" name="vpn-software" placeholder="List any VPN clients or network tools running">
+            </div>
+            <div class="form-group">
+                <label for="recent-updates">Recent Windows/System Updates:</label>
+                <textarea id="recent-updates" name="recent-updates" placeholder="Note any recent system updates that may coincide with connection issues"></textarea>
+            </div>
+
+            <h2>Dropout Patterns</h2>
+            <div class="form-group">
+                <label for="frequency">Frequency of Dropouts:</label>
+                <select id="frequency" name="frequency">
+                    <option value="">Please select...</option>
+                    <option value="Multiple times per hour">Multiple times per hour</option>
+                    <option value="Multiple times per day">Multiple times per day</option>
+                    <option value="Once per day">Once per day</option>
+                    <option value="Few times per week">Few times per week</option>
+                    <option value="Weekly">Weekly</option>
+                    <option value="Less than weekly">Less than weekly</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="duration">Duration of Each Dropout:</label>
+                <select id="duration" name="duration">
+                    <option value="">Please select...</option>
+                    <option value="Few seconds">Few seconds</option>
+                    <option value="30 seconds to 1 minute">30 seconds to 1 minute</option>
+                    <option value="1-5 minutes">1-5 minutes</option>
+                    <option value="5-15 minutes">5-15 minutes</option>
+                    <option value="15-60 minutes">15-60 minutes</option>
+                    <option value="Over 1 hour">Over 1 hour</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="time-patterns">Time Patterns:</label>
+                <textarea id="time-patterns" name="time-patterns" placeholder="Specific times of day, days of week, or describe if random"></textarea>
+            </div>
+            <div class="form-group">
+                <label for="weather-correlation">Weather Correlation:</label>
+                <textarea id="weather-correlation" name="weather-correlation" placeholder="Do dropouts occur during storms, wind, hot/cold weather?"></textarea>
+            </div>
+
+            <h2>Symptoms and Indicators</h2>
+            <div class="form-group">
+                <label for="warning-signs">Warning Signs Before Dropout:</label>
+                <textarea id="warning-signs" name="warning-signs" placeholder="Slow speeds, error messages, LED changes, etc."></textarea>
+            </div>
+            <div class="form-group">
+                <label for="recovery-method">How Does Connection Recover:</label>
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="automatic" name="recovery-method" value="Returns automatically">
+                        <label for="automatic">Returns automatically</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="restart-router" name="recovery-method" value="Restart router">
+                        <label for="restart-router">Restart router</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="restart-modem" name="recovery-method" value="Restart NBN modem">
+                        <label for="restart-modem">Restart NBN modem</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="restart-device" name="recovery-method" value="Restart device">
+                        <label for="restart-device">Restart device</label>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="affected-scope">Which Devices Lose Connection:</label>
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="all-devices" name="affected-scope" value="All devices">
+                        <label for="all-devices">All devices</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="some-devices" name="affected-scope" value="Only some devices">
+                        <label for="some-devices">Only some devices</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="wifi-only" name="affected-scope" value="WiFi devices only">
+                        <label for="wifi-only">WiFi devices only</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="ethernet-only" name="affected-scope" value="Ethernet devices only">
+                        <label for="ethernet-only">Ethernet devices only</label>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="led-status">LED Status on Equipment During Outages:</label>
+                <textarea id="led-status" name="led-status" placeholder="Describe LED colors/patterns on NBN modem and router during dropouts"></textarea>
+            </div>
+
+            <h2>Activity-Related Information</h2>
+            <div class="form-group">
+                <label for="activities">What Are You Doing When Dropouts Occur:</label>
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="streaming" name="activities" value="Streaming video">
+                        <label for="streaming">Streaming video</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="gaming" name="activities" value="Gaming">
+                        <label for="gaming">Gaming</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="video-calls" name="activities" value="Video calls">
+                        <label for="video-calls">Video calls</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="downloading" name="activities" value="Large downloads">
+                        <label for="downloading">Large downloads</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="idle" name="activities" value="Device idle">
+                        <label for="idle">Device idle</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="browsing" name="activities" value="Web browsing">
+                        <label for="browsing">Web browsing</label>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="connected-devices">Number of Connected Devices Actively Using Internet:</label>
+                <input type="text" id="connected-devices" name="connected-devices" placeholder="Estimate total active devices during dropouts">
+            </div>
+            <div class="form-group">
+                <label for="specific-apps">Specific Applications or Games That Trigger Issues:</label>
+                <textarea id="specific-apps" name="specific-apps" placeholder="List any specific software that seems to cause problems"></textarea>
+            </div>
+
+            <h2>Environmental Factors</h2>
+            <div class="form-group">
+                <label for="equipment-location">Physical Location of Equipment:</label>
+                <textarea id="equipment-location" name="equipment-location" placeholder="Describe where NBN modem and router are located (basement, near electronics, etc.)"></textarea>
+            </div>
+            <div class="form-group">
+                <label for="recent-changes">Recent Changes:</label>
+                <textarea id="recent-changes" name="recent-changes" placeholder="New devices, software updates, equipment moves, renovations, etc."></textarea>
+            </div>
+            <div class="form-group">
+                <label for="interference">Potential Interference Sources:</label>
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="microwave" name="interference" value="Microwave oven">
+                        <label for="microwave">Microwave oven</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="baby-monitor" name="interference" value="Baby monitors">
+                        <label for="baby-monitor">Baby monitors</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="neighbor-wifi" name="interference" value="Many neighboring WiFi networks">
+                        <label for="neighbor-wifi">Many neighboring WiFi networks</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="bluetooth" name="interference" value="Bluetooth devices">
+                        <label for="bluetooth">Bluetooth devices</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="cordless-phone" name="interference" value="Cordless phones">
+                        <label for="cordless-phone">Cordless phones</label>
+                    </div>
+                </div>
+            </div>
+
+            <h2>Additional Information</h2>
+            <div class="form-group">
+                <label for="additional-info">Any Other Relevant Information:</label>
+                <textarea id="additional-info" name="additional-info" placeholder="Include any other details that might be helpful for troubleshooting"></textarea>
+            </div>
+
+            <div class="button-group">
+                <button type="button" class="print-button" onclick="window.print()">🖨️ Print Form</button>
+                <button type="button" onclick="generateSummary()">📋 Generate Summary</button>
+                <button type="button" class="save-button" onclick="saveProgress()">💾 Save Progress</button>
+                <button type="button" class="load-button" onclick="loadSavedData()">📂 Load Saved Data</button>
+                <button type="reset" onclick="clearAllData()">🗑️ Clear Form</button>
+            </div>
+        </form>
+
+        <div id="summary" style="display: none; margin-top: 30px; padding: 20px; background-color: #f8f9fa; border: 1px solid #dee2e6; border-radius: 5px;">
+            <h2>Form Summary</h2>
+            <div id="summary-content"></div>
+        </div>
+    </div>
+
+    <script>
+        let autoSaveTimeout;
+        const AUTOSAVE_DELAY = 2000; // Auto-save 2 seconds after user stops typing
+        
+        // Load saved data on page load
+        window.addEventListener('load', function() {
+            loadAutoSavedData();
+        });
+        
+        // Add event listeners for auto-save
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('troubleshootingForm');
+            const inputs = form.querySelectorAll('input, textarea, select');
+            
+            inputs.forEach(input => {
+                input.addEventListener('input', handleInputChange);
+                input.addEventListener('change', handleInputChange);
+            });
+        });
+        
+        function handleInputChange() {
+            // Clear existing timeout
+            clearTimeout(autoSaveTimeout);
+            
+            // Set new timeout for auto-save
+            autoSaveTimeout = setTimeout(() => {
+                autoSaveData();
+            }, AUTOSAVE_DELAY);
+        }
+        
+        function autoSaveData() {
+            const formData = collectFormData();
+            localStorage.setItem('nbn_troubleshooting_autosave', JSON.stringify(formData));
+            showAutoSaveIndicator();
+        }
+        
+        function saveProgress() {
+            const formData = collectFormData();
+            const timestamp = new Date().toLocaleString();
+            
+            localStorage.setItem('nbn_troubleshooting_save', JSON.stringify({
+                data: formData,
+                timestamp: timestamp
+            }));
+            
+            showStatusMessage('✅ Progress saved successfully! Saved on: ' + timestamp, 'success');
+        }
+        
+        function loadSavedData() {
+            const savedData = localStorage.getItem('nbn_troubleshooting_save');
+            
+            if (savedData) {
+                try {
+                    const parsed = JSON.parse(savedData);
+                    populateForm(parsed.data);
+                    showStatusMessage('📂 Data loaded successfully! Last saved: ' + parsed.timestamp, 'info');
+                } catch (e) {
+                    showStatusMessage('❌ Error loading saved data. The saved data may be corrupted.', 'error');
+                }
+            } else {
+                showStatusMessage('ℹ️ No saved data found.', 'info');
+            }
+        }
+        
+        function loadAutoSavedData() {
+            const autoSavedData = localStorage.getItem('nbn_troubleshooting_autosave');
+            
+            if (autoSavedData) {
+                try {
+                    const parsed = JSON.parse(autoSavedData);
+                    populateForm(parsed);
+                    // Don't show status message for auto-load to avoid cluttering
+                } catch (e) {
+                    // Silently fail for auto-save data
+                }
+            }
+        }
+        
+        function collectFormData() {
+            const form = document.getElementById('troubleshootingForm');
+            const formData = {};
+            
+            // Get all input, textarea, and select elements
+            const elements = form.querySelectorAll('input, textarea, select');
+            
+            elements.forEach(element => {
+                if (element.type === 'checkbox') {
+                    if (!formData[element.name]) {
+                        formData[element.name] = [];
+                    }
+                    if (element.checked) {
+                        formData[element.name].push(element.value);
+                    }
+                } else if (element.type === 'radio') {
+                    if (element.checked) {
+                        formData[element.name] = element.value;
+                    }
+                } else {
+                    formData[element.name] = element.value;
+                }
+            });
+            
+            return formData;
+        }
+        
+        function populateForm(data) {
+            const form = document.getElementById('troubleshootingForm');
+            
+            // Clear all checkboxes first
+            const checkboxes = form.querySelectorAll('input[type="checkbox"]');
+            checkboxes.forEach(cb => cb.checked = false);
+            
+            for (const [name, value] of Object.entries(data)) {
+                const elements = form.querySelectorAll(`[name="${name}"]`);
+                
+                elements.forEach(element => {
+                    if (element.type === 'checkbox') {
+                        if (Array.isArray(value)) {
+                            element.checked = value.includes(element.value);
+                        }
+                    } else if (element.type === 'radio') {
+                        element.checked = element.value === value;
+                    } else {
+                        element.value = value || '';
+                    }
+                });
+            }
+        }
+        
+        function showAutoSaveIndicator() {
+            const indicator = document.getElementById('autoSaveIndicator');
+            indicator.style.display = 'block';
+            
+            setTimeout(() => {
+                indicator.style.display = 'none';
+            }, 2000);
+        }
+        
+        function showStatusMessage(message, type) {
+            const statusDiv = document.getElementById('statusMessage');
+            statusDiv.textContent = message;
+            statusDiv.className = 'status-message status-' + type;
+            statusDiv.style.display = 'block';
+            
+            setTimeout(() => {
+                statusDiv.style.display = 'none';
+            }, 5000);
+        }
+        
+        function clearAllData() {
+            if (confirm('This will clear the form and delete all saved data. Are you sure?')) {
+                localStorage.removeItem('nbn_troubleshooting_autosave');
+                localStorage.removeItem('nbn_troubleshooting_save');
+                document.getElementById('troubleshootingForm').reset();
+                showStatusMessage('🗑️ Form cleared and all saved data removed.', 'info');
+            }
+        }
+
+        function generateSummary() {
+            const form = document.getElementById('troubleshootingForm');
+            const formData = new FormData(form);
+            const summary = document.getElementById('summary');
+            const summaryContent = document.getElementById('summary-content');
+            
+            let summaryHTML = '<strong>Troubleshooting Information Summary:</strong><br><br>';
+            
+            // Process form data
+            const sections = {
+                'Contact Information': ['name', 'discord'],
+                'Equipment Details': ['rsp', 'plan', 'nbn-modem', 'router', 'devices-affected'],
+                'NBN Connection': ['nbn-tech', 'cable-types'],
+                'Range Extenders': ['extenders', 'extender-placement', 'device-connections'],
+                'PC Information': ['operating-system', 'network-adapter', 'driver-version', 'security-software', 'vpn-software', 'recent-updates'],
+                'Dropout Patterns': ['frequency', 'duration', 'time-patterns', 'weather-correlation'],
+                'Symptoms': ['warning-signs', 'led-status'],
+                'Activities': ['connected-devices', 'specific-apps'],
+                'Environment': ['equipment-location', 'recent-changes'],
+                'Additional': ['additional-info']
+            };
+
+            for (const [sectionName, fields] of Object.entries(sections)) {
+                let sectionContent = '';
+                for (const field of fields) {
+                    const value = formData.get(field);
+                    if (value && value.trim() !== '') {
+                        const label = document.querySelector(`label[for="${field}"]`).textContent.replace(':', '');
+                        sectionContent += `<strong>${label}:</strong> ${value}<br>`;
+                    }
+                }
+                
+                // Handle checkboxes
+                const checkboxes = form.querySelectorAll(`input[type="checkbox"]:checked`);
+                let checkboxData = {};
+                checkboxes.forEach(checkbox => {
+                    const name = checkbox.name;
+                    if (!checkboxData[name]) checkboxData[name] = [];
+                    checkboxData[name].push(checkbox.value);
+                });
+                
+                for (const [name, values] of Object.entries(checkboxData)) {
+                    const label = document.querySelector(`input[name="${name}"]`).closest('.form-group').querySelector('label').textContent.replace(':', '');
+                    sectionContent += `<strong>${label}:</strong> ${values.join(', ')}<br>`;
+                }
+                
+                if (sectionContent) {
+                    summaryHTML += `<strong>${sectionName}:</strong><br>${sectionContent}<br>`;
+                }
+            }
+            
+            summaryContent.innerHTML = summaryHTML;
+            summary.style.display = 'block';
+            summary.scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
